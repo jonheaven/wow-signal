@@ -19,7 +19,7 @@ const LAYERS = [
     host: "api.command.dog",
   },
   {
-    name: "Treasury Dojak",
+    name: "Treasury Dig",
     job: "Operator wallet. Signs postage. Users never see this key.",
     host: "hot wallet",
   },
@@ -54,7 +54,7 @@ const FLOW = [
   {
     step: "03",
     title: "Sign",
-    body: "Treasury Dojak signs. command.dog never holds a user key because there is no user key.",
+    body: "Treasury Dig signs. command.dog never holds a user key because there is no user key.",
   },
   {
     step: "04",
@@ -120,11 +120,11 @@ function StackPage() {
         <div className="mt-4 grid gap-6 text-sm text-muted md:grid-cols-2">
           <p>
             Dogecoin is how we give the stamp away. If we ask a first-time
-            human to buy DOGE, install Dojak, and sign a PSBT, we lose the
+            human to buy DOGE, install Dig, and sign a PSBT, we lose the
             screenshot. If the pack pays, we get the species.
           </p>
           <p>
-            Donations refill the treasury. Power users can later attach Dojak
+            Donations refill the treasury. Power users can later attach Dig
             to buy extra daily signals or a Ðrok mission patch. Default path
             stays free. One transmission per Earth day keeps the hot wallet
             honest. The chain still earns history. Doginals still earns the
