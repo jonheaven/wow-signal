@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Radio } from "lucide-react";
-import { DEST_META, callsign, type Transmission } from "@/lib/protocol";
+import { callsign, destMeta, signalWhen, type Transmission } from "@/lib/protocol";
 
 function destClass(dest: Transmission["destination"]) {
   if (dest === "mars") return "text-mars";
@@ -16,7 +16,7 @@ export function SignalCard({
   signal: Transmission;
   compact?: boolean;
 }) {
-  const dest = DEST_META[signal.destination];
+  const dest = destMeta(signal.destination);
   return (
     <Link
       to="/signal/$id"
@@ -27,7 +27,7 @@ export function SignalCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.18em] text-muted">
             <span className="text-fg">{callsign(signal.handle)}</span>
-            <span>@{signal.handle}</span>
+            <span>@{signal.handle || "anon"}</span>
             <span className={destClass(signal.destination)}>→ {dest.label}</span>
           </div>
           <p
@@ -55,14 +55,7 @@ export function SignalCard({
       </div>
       <div className="mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-faint">
         <span>{signal.id}</span>
-        <span className="tabular-nums">
-          {new Date(signal.createdAt).toLocaleString(undefined, {
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
-        </span>
+        <span className="tabular-nums">{signalWhen(signal.createdAt)}</span>
       </div>
     </Link>
   );

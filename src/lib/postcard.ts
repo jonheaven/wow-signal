@@ -1,4 +1,4 @@
-import { DEST_META, type WowEnvelope } from "@/lib/protocol";
+import { destMeta, type WowEnvelope } from "@/lib/protocol";
 
 export const SEND_MIME = "image/svg+xml;charset=utf-8";
 
@@ -50,14 +50,24 @@ export function utf8Bytes(s: string): number {
   return new TextEncoder().encode(s).length;
 }
 
+function stamp(ts: unknown): string {
+  const n = typeof ts === "number" ? ts : Number(ts);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  const ms = n < 10_000_000_000 ? n * 1000 : n;
+  const d = new Date(ms);
+  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() < 2013) return "";
+  return d.toISOString().slice(0, 16).replace("T", " ");
+}
+
 /** Canonical on-chain body for op:send. Indexers read <metadata> JSON. */
 export function buildPostcardSvg(envelope: WowEnvelope): string {
-  const dest = DEST_META[envelope.to];
-  const msgLines = wrap(envelope.msg || "…", 42, 7);
-  const vowLines = envelope.vow ? wrap(envelope.vow, 48, 2) : [];
-  const meta = xml(JSON.stringify(envelope));
-  const handle = envelope.x.startsWith("@") ? envelope.x : `@${envelope.x}`;
-  const when = new Date(envelope.ts).toISOString().slice(0, 16).replace("T", " ");
+  const dest = destMeta(envelope?.to);
+  const msgLines = wrap(envelope?.msg || "…", 42, 7);
+  const vowLines = envelope?.vow ? wrap(envelope.vow, 48, 2) : [];
+  const meta = xml(JSON.stringify(envelope ?? {}));
+  const rawX = typeof envelope?.x === "string" ? envelope.x.trim() : "";
+  const handle = rawX ? (rawX.startsWith("@") ? rawX : `@${rawX}`) : "@anon";
+  const when = stamp(envelope?.ts);
   const font = "ui-monospace,'IBM Plex Mono','Courier New',monospace";
 
   const msg = msgLines
@@ -93,7 +103,7 @@ ${msg}
 ${vow}
 <line x1="44" y1="348" x2="676" y2="348" stroke="#2a261c" stroke-width="1"/>
 <text x="44" y="374" fill="#8e8778" font-family="${font}" font-size="11">${xml(handle)}</text>
-<text x="360" y="374" fill="#5c574d" font-family="${font}" font-size="11" text-anchor="middle">${xml(when)} UTC</text>
+<text x="360" y="374" fill="#5c574d" font-family="${font}" font-size="11" text-anchor="middle">${xml(when ? `${when} UTC` : "ON CHAIN")}</text>
 <text x="676" y="374" fill="#c9a227" font-family="${font}" font-size="11" text-anchor="end">POSTAGE PAID</text>
 </svg>`;
 }

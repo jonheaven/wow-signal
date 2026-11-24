@@ -14,7 +14,7 @@ export function Postcard({
     <figure className="overflow-hidden border border-gold/40 bg-bg">
       <img
         src={src}
-        alt={`Ð:WOW postcard to ${envelope.to}`}
+        alt={`Ð:WOW postcard to ${envelope?.to || "unknown"}`}
         className="block w-full"
         width={720}
         height={420}

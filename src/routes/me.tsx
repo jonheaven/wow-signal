@@ -38,17 +38,23 @@ function MePage() {
       </p>
 
       <div className="mt-8 grid gap-3">
-        {q.data?.length === 0 ? (
+        {q.isPending ? (
+          <div className="h-28 animate-pulse rounded-lg bg-surface-2" />
+        ) : q.isError ? (
+          <p className="border border-danger/40 bg-danger/10 px-4 py-8 text-sm text-danger">
+            Could not load your log. This is not an empty guestbook — try again
+            when command.dog answers.
+          </p>
+        ) : q.data?.length === 0 ? (
           <div className="border border-border px-4 py-8 text-sm text-muted">
             Nothing queued yet.{" "}
             <Link to="/transmit" className="text-gold">
               Transmit
             </Link>
           </div>
-        ) : null}
-        {q.data?.map((s) => (
-          <SignalCard key={s.id} signal={s} />
-        ))}
+        ) : (
+          q.data?.map((s) => <SignalCard key={s.id} signal={s} />)
+        )}
       </div>
     </div>
   );

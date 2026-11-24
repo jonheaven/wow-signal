@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Radio } from "lucide-react";
 import { BeaconCanvas } from "@/components/beacon-canvas";
-import { DEST_META } from "@/lib/protocol";
+import { destMeta } from "@/lib/protocol";
 import { getChainTip, getStats, listTransmissions } from "@/lib/signals";
 
 export const Route = createFileRoute("/")({
@@ -84,7 +84,7 @@ function BeaconPage() {
             <Hud
               label="Chain tip"
               value={
-                tip.data
+                tip.data && Number.isFinite(tip.data.height)
                   ? tip.data.height.toLocaleString()
                   : "—"
               }
@@ -106,7 +106,11 @@ function BeaconPage() {
             />
             <Hud
               label="Wow energy"
-              value={stats.data ? stats.data.energy.toLocaleString() : "—"}
+              value={
+                stats.data && Number.isFinite(stats.data.energy)
+                  ? stats.data.energy.toLocaleString()
+                  : "—"
+              }
               hint="wows"
             />
           </div>
@@ -120,7 +124,7 @@ function BeaconPage() {
               <Radio className="mt-0.5 size-4 shrink-0 text-gold" />
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-[0.18em] text-muted">
-                  Latest · @{latest.handle} → {DEST_META[latest.destination].label}
+                  Latest · @{latest.handle || "anon"} → {destMeta(latest.destination).label}
                 </div>
                 <p className="mt-1 truncate text-sm text-paper">{latest.message}</p>
               </div>

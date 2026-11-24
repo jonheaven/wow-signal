@@ -6,7 +6,7 @@ import { Envelope } from "@/components/envelope";
 import { Postcard } from "@/components/postcard";
 import { PostageMark } from "@/components/postage";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { DEST_META, callsign } from "@/lib/protocol";
+import { callsign, destMeta } from "@/lib/protocol";
 import { briefSignal, getTransmission, wowSignal } from "@/lib/signals";
 
 export const Route = createFileRoute("/signal/$id")({ component: SignalPage });
@@ -50,7 +50,7 @@ function SignalPage() {
   }
 
   const s = q.data;
-  const dest = DEST_META[s.destination];
+  const dest = destMeta(s.destination);
   const mine = user && user.id === s.userId;
 
   return (

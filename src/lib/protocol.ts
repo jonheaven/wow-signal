@@ -60,8 +60,32 @@ export function buildEnvelope(input: {
   return env;
 }
 
-export function callsign(handle: string): string {
-  const clean = handle.replace(/^@/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+/** Known heading, or a safe stand-in so one odd row cannot crash the wall. */
+export function destMeta(dest: string | null | undefined): {
+  label: string;
+  short: string;
+  lightMs: number;
+} {
+  if (dest && dest in DEST_META) return DEST_META[dest as Destination];
+  const label = dest?.trim() || "Unknown";
+  return { label, short: label.slice(0, 3).toUpperCase() || "?", lightMs: 0 };
+}
+
+/** Clock for a transmission. Missing or pre-Dogecoin stamps are not a date. */
+export function signalWhen(iso: string | null | undefined): string {
+  if (!iso) return "On chain";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() < 2013) return "On chain";
+  return d.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function callsign(handle: string | null | undefined): string {
+  const clean = String(handle ?? "").replace(/^@/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   return `Ð/${clean.slice(0, 10) || "ANON"}`;
 }
 
