@@ -150,8 +150,18 @@ function completionHtml(message: PopupMessage): string {
   var msg = { source: "grok-auth-popup", token: null };
   try { if (el && el.textContent) msg = JSON.parse(el.textContent); } catch (e) {}
   try {
-    if (window.opener) window.opener.postMessage(msg, window.location.origin);
-  } catch (e) {}
+    if (window.opener && !window.opener.closed) {
+      window.opener.postMessage(msg, window.location.origin);
+    } else {
+      var note = document.querySelector("main p");
+      if (note) note.textContent = "Sign-in finished, but the opener is gone. Close this window and try again.";
+      return;
+    }
+  } catch (e) {
+    var fail = document.querySelector("main p");
+    if (fail) fail.textContent = "Could not hand the sign-in back. Close this window and try again.";
+    return;
+  }
   try { window.close(); } catch (e) {}
 })();
 </script>
