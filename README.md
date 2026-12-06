@@ -12,7 +12,7 @@ Consumer app for the [`Ð:WOW`](https://github.com/jonheaven/dogenals/tree/main/
 | --- | --- |
 | [doginals](https://github.com/jonheaven/dogenals) | Protocol standard. Envelope, marker `dog`. |
 | [command.dog](https://github.com/jonheaven/command.dog) | Sponsored inscribe jobs, Grok briefing, WatchDoge WS. |
-| Treasury Dig | Operator wallet signs postage. Users never hold a key. |
+| Treasury Wow | Operator wallet signs postage. Users never hold a key. |
 | [dogex](https://github.com/jonheaven/dogex) | Index confirmed `p: "Ð:WOW"`. Proofs. Broadcast. |
 | [WatchDoge](https://github.com/jonheaven/watchdoge) | Mempool flash + inbound donation UTXOs. |
 | [Ðrok](https://github.com/jonheaven/drok.lol) | Optional paid mission patch. Not required. |
@@ -105,7 +105,7 @@ Normative rules: [dogenals/spec/protocols/wow](https://github.com/jonheaven/doge
 1. Compose — identity from X / Google. No wallet.
 2. Stamp — hold until gold fills. Signed challenge, honeypot, quota.
 3. Sponsor — `command.dog` queues postage against the treasury.
-4. Sign — treasury Dig. There is no user key.
+4. Sign — treasury Wow. There is no user key.
 5. Mempool — WatchDoge WS flashes the raw tx.
 6. Confirm — dogex indexes `p: Ð:WOW`. The wall reads dogex.
 
