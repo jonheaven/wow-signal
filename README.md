@@ -6,11 +6,11 @@
 
 No wallet. Sign in with X or Google. Hold to stamp. The Doginals postage pot inscribes an SVG postcard on Dogecoin — JSON in `<metadata>` for the indexer.
 
-Consumer app for the [`Ð:WOW`](https://github.com/jonheaven/dogenals/tree/main/spec/protocols/wow) protocol. Production settles through the stack you already run:
+Consumer app for the [`Ð:WOW`](https://github.com/jonheaven/doginals/tree/main/spec/protocols/wow) protocol. Production settles through the stack you already run:
 
 | Layer | Job |
 | --- | --- |
-| [doginals](https://github.com/jonheaven/dogenals) | Protocol standard. Envelope, marker `dog`. |
+| [doginals](https://github.com/jonheaven/doginals) | Protocol standard. Envelope, marker `dog`. |
 | [command.dog](https://github.com/jonheaven/command.dog) | Sponsored inscribe jobs, Grok briefing, WatchDoge WS. |
 | Treasury Wow | Operator wallet signs postage. Users never hold a key. |
 | [dogex](https://github.com/jonheaven/dogex) | Index confirmed `p: "Ð:WOW"`. Proofs. Broadcast. |
@@ -98,7 +98,7 @@ See [.env.example](.env.example). Also set a long `BETTER_AUTH_SECRET` so sessio
 `to` is one of `earth` | `moon` | `mars` | `humanity`.  
 `msg` ≤ 280 unicode. `vow` ≤ 120. Marker `dog`.
 
-Normative rules: [dogenals/spec/protocols/wow](https://github.com/jonheaven/dogenals/tree/main/spec/protocols/wow).
+Normative rules: [doginals/spec/protocols/wow](https://github.com/jonheaven/doginals/tree/main/spec/protocols/wow).
 
 ## Settlement path
 

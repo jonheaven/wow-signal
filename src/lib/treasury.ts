@@ -8,7 +8,7 @@
  *   https://github.com/dogecoin/dogecoin/blob/master/doc/fee-recommendation.md
  * - Soft dust 0.01 DOGE (postage output). Hard dust 0.001. Recycled on reveal.
  * - Dogecoin has no SegWit. Inscriptions live in P2SH redeem scripts
- *   (apezord/doginals, Dogenals dog-marker). Full bytes, no 4× witness discount.
+ *   (apezord/doginals, Doginals dog-marker). Full bytes, no 4× witness discount.
  * - Envelope: OP_FALSE OP_IF "dog" <ver> <JSON/CBOR> OP_ENDIF. Body ~250 B typical,
  *   ~500 B max latin, ~1.5 kB emoji-max (2-part).
  * - Path: commit (~224 B) + reveal (~350–600 B) ≈ 600–800 serialized bytes.
@@ -32,7 +32,7 @@ export const FEE = {
 } as const;
 
 export const TREASURY = {
-  /** Preview address. Swap for the live Dogenals treasury on wow.doginals.lol. */
+  /** Preview address. Swap for the live Doginals treasury on wow.doginals.lol. */
   address: "DWowSignalFundPreviewDoNotSend1",
   network: "Dogecoin",
   label: "Doginals treasury",

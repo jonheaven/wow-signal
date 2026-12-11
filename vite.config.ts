@@ -125,9 +125,9 @@ function authPopupPlugin(): Plugin {
 
 // Default `0.0.0.0:8080` is the Grok live-preview contract.
 // `dogestack launch` sets PORT=3083 (dogex already owns :8080) and
-// DOGENALS_TUNNEL_HMR=1 so wow.doginals.lol HMR works through the tunnel.
+// DOGINALS_TUNNEL_HMR=1 so wow.doginals.lol HMR works through the tunnel.
 const port = Number(process.env.PORT || 8080);
-const tunnelHmr = process.env.DOGENALS_TUNNEL_HMR === "1";
+const tunnelHmr = process.env.DOGINALS_TUNNEL_HMR === "1";
 
 export default defineConfig(({ command }) => ({
   server: {
